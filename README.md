@@ -4,6 +4,8 @@
 
 A Chrome side panel that helps you read research papers on arXiv, PubMed, Nature and more.
 
+**KernoTab is published on the Chrome Web Store. [Download it here](https://chromewebstore.google.com/detail/kernotab/cnmbmcbfffedcabljiggnefeglmhbdai).**
+
 - **Paper Kernel**: hypothesis, method and finding
 - **Limitations and flaws**, with an evidence strength score
 - **Jargon decoder** for hard terms
@@ -15,7 +17,9 @@ A Chrome side panel that helps you read research papers on arXiv, PubMed, Nature
 
 The extension sends paper text, and screenshots of charts you select, to your Cloudflare Worker, which calls Google's Gemini API.
 
-## Set up
+## Run it from source
+
+You only need this to run your own copy. To just use KernoTab, install it from the Chrome Web Store.
 
 You need a Cloudflare account and a Gemini API key.
 
