@@ -1,4 +1,4 @@
-const WORKER_URL = 'https://YOUR-WORKER.workers.dev/'; // your own Worker: see the README
+const WORKER_URL = 'YOUR_WORKER_URL_HERE'; // your Cloudflare Worker address: see the README
 
 const MAX_CHARS = 60000;
 const STORAGE_KEY = 'kernotab_saved_papers';

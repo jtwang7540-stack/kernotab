@@ -10,8 +10,10 @@ A Chrome side panel that helps you read research papers on arXiv, PubMed, Nature
 - **Citations** in APA, MLA and BibTeX
 - **Explain a chart** by dragging a box around it
 - Ask the paper questions, at a simple, standard or technical reading level
+- Highlight text, right-click and choose **Explain with KernoTab**
+- Save papers with their notes and export them
 
-The extension sends paper text to a Cloudflare Worker, which calls Google's Gemini API.
+The extension sends paper text, and screenshots of charts you select, to your Cloudflare Worker, which calls Google's Gemini API.
 
 ## Set up
 
