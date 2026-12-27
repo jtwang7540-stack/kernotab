@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KernoTab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" width="28" height="28" />
+      <div>
+        <h1>KernoTab</h1>
+        <p class="tagline">Read the kernel, not the noise.</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="analyze" id="tab-analyze">Analyze</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="saved" id="tab-saved">
+        Saved <span class="count" id="savedCount">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ANALYZE VIEW -->
+    <section class="view" id="view-analyze" role="tabpanel" aria-labelledby="tab-analyze">
+      <div class="level-row">
+        <span class="level-label" id="levelLabel">Reading level</span>
+        <div class="level-toggle" id="levelToggle" role="radiogroup" aria-labelledby="levelLabel">
+          <button type="button" role="radio" aria-checked="false" data-level="simple" title="Plain words, no jargon, shortest answers">Simple</button>
+          <button type="button" role="radio" aria-checked="true" data-level="standard" title="8th-grade reading level, under 160 words">Standard</button>
+          <button type="button" role="radio" aria-checked="false" data-level="technical" title="Field terminology, exact methods and statistics">Technical</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="scanBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3M7 12h10" /></svg>
+        Scan Current Paper
+      </button>
+
+      <article class="paper-card hidden" id="paperCard">
+        <p class="eyebrow">Current paper</p>
+        <h2 id="paperTitle"></h2>
+        <a id="paperUrl" target="_blank" rel="noopener noreferrer"></a>
+        <p class="meta" id="paperMeta"></p>
+      </article>
+
+      <p class="notice hidden" id="scanNotice" role="status"></p>
+
+      <details class="manual" id="manualBox">
+        <summary>Paste text manually</summary>
+        <p class="hint">Use this if a site blocks scanning, or for PDFs: click inside the PDF, press <kbd>Ctrl/⌘ + A</kbd>, then <kbd>Ctrl/⌘ + C</kbd>, and paste here.</p>
+        <input type="text" id="manualTitle" placeholder="Paper title (optional)" />
+        <textarea id="manualText" rows="6" placeholder="Paste the paper's abstract or full text…"></textarea>
+        <button class="btn-secondary" id="useManualBtn">Use This Text</button>
+      </details>
+
+      <div class="actions" role="group" aria-label="Analysis modes">
+        <button class="mode-btn" data-mode="kernel" disabled>
+          <span class="mode-icon">◆</span>
+          <span><strong>Paper Kernel</strong><small>Hypothesis, method, finding</small></span>
+        </button>
+        <button class="mode-btn" data-mode="flaws" disabled>
+          <span class="mode-icon">△</span>
+          <span><strong>Limitations &amp; Flaws</strong><small>Bias, weaknesses, overreach</small></span>
+        </button>
+        <button class="mode-btn" data-mode="jargon" disabled>
+          <span class="mode-icon">Aa</span>
+          <span><strong>Jargon Decoder</strong><small>Hard terms, made simple</small></span>
+        </button>
+        <button class="mode-btn" data-mode="cite" disabled>
+          <span class="mode-icon">❝</span>
+          <span><strong>Cite Paper</strong><small>APA, MLA &amp; BibTeX, ready to copy</small></span>
+        </button>
+      </div>
+
+      <button class="mode-btn chart-btn" id="chartBtn" title="Screenshot this tab and explain the chart, graph, diagram, or table on screen">
+        <span class="mode-icon">◔</span>
+        <span><strong>Explain Visible Chart</strong><small>Drag a box around any chart or table</small></span>
+      </button>
+
+      <form class="ask-bar" id="askForm">
+        <input type="text" id="askInput" placeholder="Ask the paper a question…" maxlength="1000" disabled />
+        <button type="submit" class="btn-send" id="askBtn" disabled aria-label="Send question">Send</button>
+      </form>
+
+      <section class="output hidden" id="output" aria-live="polite">
+        <div class="output-head">
+          <p class="eyebrow" id="outputLabel"></p>
+          <div class="output-tools">
+            <button class="btn-ghost" id="copyBtn" title="Copy as text">Copy</button>
+            <button class="btn-ghost" id="saveBtn" title="Save to Saved Papers">Save</button>
+          </div>
+        </div>
+        <div class="loading hidden" id="loading">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span id="loadingText">Reading the paper…</span>
+        </div>
+        <div class="result" id="result"></div>
+        <div class="dig-deeper hidden" id="digDeeper">
+          <p class="eyebrow">Dig Deeper</p>
+          <div class="chips" id="digChips"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- SAVED VIEW -->
+    <section class="view hidden" id="view-saved" role="tabpanel" aria-labelledby="tab-saved">
+      <div class="saved-head">
+        <h2>Saved Papers</h2>
+        <button class="btn-secondary" id="exportBtn">Export Markdown</button>
+      </div>
+      <p class="empty" id="savedEmpty">No saved papers yet. Run a <strong>Paper Kernel</strong> analysis and press <strong>Save</strong>.</p>
+      <ul class="saved-list" id="savedList"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">AI output can be wrong. Always check the original paper.</footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
